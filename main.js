@@ -20,16 +20,35 @@
       pc.style.top = py + 'px';
       pc.style.transform = prefersReduced ? 'none' : 'rotate(' + Math.sin(py / 40) * 5 + 'deg)';
     }
-    if (tk) tk.textContent = 'TRACKING: ' + Math.round(p * 100) + '%';
-    stn.forEach(function (s) {
-      s.classList.toggle('on', s.offsetTop + s.offsetHeight / 2 < py + 30);
+    if (tk) {
+      tk.textContent = 'TRACKING: ' + Math.round(p * 100) + '%';
+      tk.classList.toggle('vis', p > 0.01 && p < 0.99);
+    }
+    stn.forEach(function (s, idx) {
+      s.classList.toggle('on', idx === 0 || s.offsetTop + s.offsetHeight / 2 < py + 120);
     });
   }
 
-  if (r) {
-    window.addEventListener('scroll', updateRoute, { passive: true });
-    window.addEventListener('resize', updateRoute);
-    updateRoute();
+  // Scroll-driven slide-left for Our Clients track
+  var clTrack = document.getElementById('cl-track');
+  var clSec = document.getElementById('clients-sec');
+  function updateClientsTrack() {
+    if (!clTrack || !clSec || prefersReduced) return;
+    var rect = clSec.getBoundingClientRect();
+    var viewH = window.innerHeight || 800;
+    var progress = Math.max(0, Math.min(1, (viewH - rect.top) / (viewH + rect.height)));
+    var maxShift = Math.max(0, clTrack.scrollWidth - clTrack.parentElement.clientWidth);
+    clTrack.style.transform = 'translateX(' + (-progress * maxShift).toFixed(1) + 'px)';
+  }
+
+  if (r || clTrack) {
+    var onScroll = function () {
+      updateRoute();
+      updateClientsTrack();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
   }
 
   // Mobile menu toggle
