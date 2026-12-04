@@ -23,17 +23,12 @@ python -m http.server 8080
 
 Then open `http://localhost:8080`.
 
-## Configure Formspree Endpoint
+## Configure Contact Forms (Web3Forms)
 
-The contact forms on `get-started.html` and `services.html` use a Formspree placeholder endpoint:
+The contact forms on `get-started.html` and `services.html` submit to **Web3Forms** (`https://api.web3forms.com/submit`):
 
-```html
-action="https://formspree.io/f/YOUR_FORM_ID"
-```
-
-1. Create a form in [Formspree](https://formspree.io/) and copy your form ID.
-2. Replace `YOUR_FORM_ID` in `get-started.html`, `services.html`, and `main.js`.
-3. A `mailto:avinash@opslavvy.com` fallback link is included below each form.
+1. To change the destination email or access key, update the `<input type="hidden" name="access_key" value="...">` field in `get-started.html` and `services.html`.
+2. A `mailto:avinash@opslavvy.com` fallback link is included below each form.
 
 ## Deploy on GitHub Pages
 

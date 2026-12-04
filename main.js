@@ -42,9 +42,8 @@
     });
   }
 
-  // Formspree submission + inline validation
-  // Configure your Formspree form ID by replacing YOUR_FORM_ID in the form action URL.
-  var FORMSPREE_PLACEHOLDER = 'https://formspree.io/f/YOUR_FORM_ID';
+  // Web3Forms submission + inline validation
+  var DEFAULT_ENDPOINT = 'https://api.web3forms.com/submit';
   var fm = document.getElementById('cf');
   if (fm) {
     fm.setAttribute('novalidate', 'novalidate');
@@ -74,7 +73,7 @@
     function validateForm() {
       var valid = true;
       var firstInvalid = null;
-      var fields = fm.querySelectorAll('input:not([name="_gotcha"]), textarea');
+      var fields = fm.querySelectorAll('input:not([type="hidden"]):not([name="botcheck"]):not([name="_gotcha"]), textarea');
       for (var i = 0; i < fields.length; i++) {
         var el = fields[i];
         var val = (el.value || '').trim();
@@ -100,8 +99,9 @@
       e.preventDefault();
       clearErrors();
 
+      var bot = fm.querySelector('input[name="botcheck"]');
       var hp = fm.querySelector('input[name="_gotcha"]');
-      if (hp && hp.value.trim() !== '') {
+      if ((bot && bot.checked) || (hp && hp.value.trim() !== '')) {
         if (statusEl) {
           statusEl.className = 'form-msg ok';
           statusEl.textContent = 'Thanks for submitting!';
@@ -112,7 +112,7 @@
 
       if (!validateForm()) return;
 
-      var endpoint = fm.getAttribute('action') || FORMSPREE_PLACEHOLDER;
+      var endpoint = fm.getAttribute('action') || DEFAULT_ENDPOINT;
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
@@ -124,15 +124,17 @@
         headers: { Accept: 'application/json' }
       })
         .then(function (res) {
-          if (res.ok) {
-            if (statusEl) {
-              statusEl.className = 'form-msg ok';
-              statusEl.textContent = 'Thanks for submitting!';
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (res.ok && data.success !== false) {
+              if (statusEl) {
+                statusEl.className = 'form-msg ok';
+                statusEl.textContent = 'Thanks for submitting!';
+              }
+              fm.reset();
+            } else {
+              throw new Error(data.message || 'Submission failed');
             }
-            fm.reset();
-          } else {
-            throw new Error('Submission failed');
-          }
+          });
         })
         .catch(function () {
           if (statusEl) {

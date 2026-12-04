@@ -38,9 +38,12 @@
       <p>Welcome to OPSLAVVY, your full-stack D2C eCommerce solution. We provide the tools and expertise to take your online business to the next level.</p>
       <p>At OPSLAVVY, we are committed to empowering eCommerce businesses like yours. Our team is dedicated to providing tailored solutions that help you achieve your digital goals. Let's collaborate and elevate your online presence.</p>
 
-      <form id="cf" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form id="cf" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="facb2489-c317-4a3a-86a9-22e698d18de1">
+        <input type="hidden" name="subject" value="New Get Started Enquiry — Opslavvy">
+        <input type="hidden" name="from_name" value="Opslavvy Website">
         <div class="hp-field" aria-hidden="true">
-          <label>Leave this field blank <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <label>Leave this field blank <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
         </div>
         <label for="gs-fn">First name*<input id="gs-fn" type="text" name="First name" placeholder="Enter your first name" required autocomplete="given-name"></label>
         <label for="gs-ln">Last name*<input id="gs-ln" type="text" name="Last name" placeholder="Enter your last name" required autocomplete="family-name"></label>
