@@ -29,26 +29,10 @@
     });
   }
 
-  // Scroll-driven slide-left for Our Clients track
-  var clTrack = document.getElementById('cl-track');
-  var clSec = document.getElementById('clients-sec');
-  function updateClientsTrack() {
-    if (!clTrack || !clSec || prefersReduced) return;
-    var rect = clSec.getBoundingClientRect();
-    var viewH = window.innerHeight || 800;
-    var progress = Math.max(0, Math.min(1, (viewH - rect.top) / (viewH + rect.height)));
-    var maxShift = Math.max(0, clTrack.scrollWidth - clTrack.parentElement.clientWidth);
-    clTrack.style.transform = 'translateX(' + (-progress * maxShift).toFixed(1) + 'px)';
-  }
-
-  if (r || clTrack) {
-    var onScroll = function () {
-      updateRoute();
-      updateClientsTrack();
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
+  if (r) {
+    window.addEventListener('scroll', updateRoute, { passive: true });
+    window.addEventListener('resize', updateRoute);
+    updateRoute();
   }
 
   // Mobile menu toggle
