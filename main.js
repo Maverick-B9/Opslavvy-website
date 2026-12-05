@@ -42,26 +42,54 @@
     updateRoute();
   }
 
-  // Mobile Our Clients auto-slideshow (pauses on touch/interaction)
+  // Mobile Our Clients infinite auto-slideshow (pauses on touch/hover, resumes automatically)
   var clBox = document.querySelector('#clients-sec .cl-logos');
   if (clBox && !prefersReduced) {
-    var clTimer = null;
-    var stopSlideshow = function () {
-      if (clTimer) { clearInterval(clTimer); clTimer = null; }
+    var origItems = [].slice.call(clBox.children);
+    origItems.forEach(function (item) {
+      var clone = item.cloneNode(true);
+      clone.setAttribute('data-clone', '1');
+      clone.setAttribute('aria-hidden', 'true');
+      clBox.appendChild(clone);
+    });
+
+    var paused = false;
+    var resumeTimer = null;
+    var pauseSlide = function () {
+      paused = true;
+      if (resumeTimer) clearTimeout(resumeTimer);
     };
-    clBox.addEventListener('touchstart', stopSlideshow, { passive: true });
-    clBox.addEventListener('pointerdown', stopSlideshow, { passive: true });
-    clTimer = window.setInterval(function () {
-      if (window.innerWidth > 820) return;
-      var maxScroll = clBox.scrollWidth - clBox.clientWidth;
-      if (maxScroll <= 10) return;
-      var step = Math.round(clBox.clientWidth * 0.48);
-      if (clBox.scrollLeft + step >= maxScroll - 4) {
-        clBox.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        clBox.scrollBy({ left: step, behavior: 'smooth' });
+    var resumeSoon = function () {
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(function () { paused = false; }, 1000);
+    };
+
+    clBox.addEventListener('touchstart', pauseSlide, { passive: true });
+    clBox.addEventListener('touchend', resumeSoon, { passive: true });
+    clBox.addEventListener('pointerdown', pauseSlide, { passive: true });
+    clBox.addEventListener('pointerup', resumeSoon, { passive: true });
+    clBox.addEventListener('mouseenter', pauseSlide);
+    clBox.addEventListener('mouseleave', resumeSoon);
+
+    var acc = 0;
+    function tickClients() {
+      if (window.innerWidth <= 820 && !paused) {
+        var half = clBox.scrollWidth / 2;
+        if (half > clBox.clientWidth) {
+          acc += 0.65;
+          if (acc >= 1) {
+            var step = Math.floor(acc);
+            acc -= step;
+            clBox.scrollLeft += step;
+            if (clBox.scrollLeft >= half) {
+              clBox.scrollLeft -= half;
+            }
+          }
+        }
       }
-    }, 2800);
+      window.requestAnimationFrame(tickClients);
+    }
+    window.requestAnimationFrame(tickClients);
   }
 
   // Mobile menu toggle (MENU / CLOSE ✕)
