@@ -42,6 +42,28 @@
     updateRoute();
   }
 
+  // Mobile Our Clients auto-slideshow (pauses on touch/interaction)
+  var clBox = document.querySelector('#clients-sec .cl-logos');
+  if (clBox && !prefersReduced) {
+    var clTimer = null;
+    var stopSlideshow = function () {
+      if (clTimer) { clearInterval(clTimer); clTimer = null; }
+    };
+    clBox.addEventListener('touchstart', stopSlideshow, { passive: true });
+    clBox.addEventListener('pointerdown', stopSlideshow, { passive: true });
+    clTimer = window.setInterval(function () {
+      if (window.innerWidth > 820) return;
+      var maxScroll = clBox.scrollWidth - clBox.clientWidth;
+      if (maxScroll <= 10) return;
+      var step = Math.round(clBox.clientWidth * 0.48);
+      if (clBox.scrollLeft + step >= maxScroll - 4) {
+        clBox.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        clBox.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 2800);
+  }
+
   // Mobile menu toggle (MENU / CLOSE ✕)
   var mb = document.getElementById('mb');
   var nl = document.getElementById('nl');
