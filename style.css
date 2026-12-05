@@ -96,9 +96,10 @@ button.btn{border:0;cursor:pointer;justify-self:start}
   .card h3{font-size:25px;letter-spacing:-.03em}
   .pc{padding:22px;box-shadow:5px 5px 0 var(--ink)}
   .g{grid-template-columns:1fr;gap:18px}
-  .cl-logos{grid-template-columns:1fr;gap:14px}
-  .cl-logos a{padding:22px 24px;min-height:108px;box-shadow:5px 5px 0 var(--red)}
-  .cl-logos img{max-height:68px;max-width:82%}
+  .cl-logos{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,1fr);grid-auto-columns:calc(47% - 6px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 4px 10px;scrollbar-width:none}
+  .cl-logos::-webkit-scrollbar{display:none}
+  .cl-logos a{scroll-snap-align:start;padding:16px 14px;min-height:98px;box-shadow:4px 4px 0 var(--red)}
+  .cl-logos img{max-height:56px;max-width:88%}
   .btn{padding:15px 22px;font-size:14px;box-shadow:4px 4px 0 var(--ink)}
   .ft{grid-template-columns:1fr;gap:26px;padding:38px 6vw 30px}
   .cp{padding:14px 6vw;text-align:center}
