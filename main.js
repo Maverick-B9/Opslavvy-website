@@ -1,6 +1,13 @@
 (function () {
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 3D Logo Preloader
+  var pre = document.getElementById('preloader');
+  if (pre) {
+    var hidePre = function () { pre.classList.add('done'); };
+    window.setTimeout(hidePre, prefersReduced ? 120 : 950);
+  }
+
   // Parcel route scroll tracker
   var r = document.getElementById('route'),
     pg = document.getElementById('prog'),
