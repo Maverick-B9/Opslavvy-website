@@ -66,17 +66,19 @@
 
     clBox.addEventListener('touchstart', pauseSlide, { passive: true });
     clBox.addEventListener('touchend', resumeSoon, { passive: true });
+    clBox.addEventListener('touchcancel', resumeSoon, { passive: true });
     clBox.addEventListener('pointerdown', pauseSlide, { passive: true });
     clBox.addEventListener('pointerup', resumeSoon, { passive: true });
+    clBox.addEventListener('pointercancel', resumeSoon, { passive: true });
     clBox.addEventListener('mouseenter', pauseSlide);
     clBox.addEventListener('mouseleave', resumeSoon);
 
     var acc = 0;
     function tickClients() {
       if (window.innerWidth <= 820 && !paused) {
-        var half = clBox.scrollWidth / 2;
+        var half = (clBox.scrollWidth + 12) / 2;
         if (half > clBox.clientWidth) {
-          acc += 0.65;
+          acc += 1.25;
           if (acc >= 1) {
             var step = Math.floor(acc);
             acc -= step;
