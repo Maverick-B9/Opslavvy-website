@@ -46,7 +46,8 @@ h1{font:900 clamp(36px,5.1vw,74px)/.98 Arial;letter-spacing:-.045em;margin:16px 
 .nl{display:flex;gap:20px;align-items:center;font:11px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
 .nl a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}.nl a:hover,.nl a.on{border-color:var(--red)}
 .nl a.cn{background:var(--red);color:#fff;padding:9px 14px;border-radius:4px;box-shadow:3px 3px 0 var(--ink)}
-.mb{display:none;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:8px 14px;font:11px "Courier New",monospace}
+.mb{display:none;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:8px 15px;font:11px "Courier New",monospace;letter-spacing:.1em;cursor:pointer;transition:background .15s,color .15s}
+.mb.is-open{background:var(--red);border-color:var(--red);color:#fff}
 .ph{padding:150px 8vw 20px}.ph h1{font-size:clamp(44px,7vw,100px)}
 .wrap{padding:30px 8vw 80px}.wrap p{max-width:720px;color:#3d4c51}
 .g{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
@@ -72,11 +73,12 @@ button.btn{border:0;cursor:pointer;justify-self:start}
   .nl.open{display:flex}
   .nl a{padding:11px 10px;border-bottom:1px dashed #16252b22}
   .nl a.cn{margin-top:8px;text-align:center}
-  .hero{display:block;min-height:auto;padding:96px 6vw 44px}
-  h1{font-size:clamp(32px,8.5vw,50px);line-height:.98;letter-spacing:-.04em;margin:12px 0 14px}
-  .lead{font-size:15.5px}
-  .hero-actions{gap:14px;margin-top:18px}
-  .scroll{margin-top:0}
+  .hero{display:block;min-height:auto;padding:92px 6vw 34px}
+  h1{font-size:clamp(30px,8vw,44px);line-height:1.03;letter-spacing:-.035em;margin:10px 0 12px}
+  .lead{font-size:14.5px;line-height:1.55;color:#425257}
+  .hero-actions{gap:12px;margin-top:18px;flex-direction:column;align-items:flex-start}
+  .hero-actions .btn{width:100%;text-align:center}
+  .scroll{margin-top:4px;font-size:10.5px}
   .trk{right:12px;bottom:12px;font-size:10px;padding:5px 10px;opacity:0;pointer-events:none;transition:opacity .25s}
   .trk.vis{opacity:.92}
   .ph{padding:100px 6vw 16px}
@@ -94,8 +96,9 @@ button.btn{border:0;cursor:pointer;justify-self:start}
   .card h3{font-size:25px;letter-spacing:-.03em}
   .pc{padding:22px;box-shadow:5px 5px 0 var(--ink)}
   .g{grid-template-columns:1fr;gap:18px}
-  .cl-logos{grid-template-columns:repeat(2,1fr);gap:12px}
-  .cl-logos a{padding:16px;min-height:86px;box-shadow:4px 4px 0 var(--red)}
+  .cl-logos{grid-template-columns:1fr;gap:14px}
+  .cl-logos a{padding:22px 24px;min-height:108px;box-shadow:5px 5px 0 var(--red)}
+  .cl-logos img{max-height:68px;max-width:82%}
   .btn{padding:15px 22px;font-size:14px;box-shadow:4px 4px 0 var(--ink)}
   .ft{grid-template-columns:1fr;gap:26px;padding:38px 6vw 30px}
   .cp{padding:14px 6vw;text-align:center}
@@ -139,6 +142,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .cl-logos a.tile-dark{background:var(--ink)}
 .cl-logos a:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--red)}
 .cl-logos img{max-height:60px;width:auto;max-width:100%;object-fit:contain;display:block}
+.soc-row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.soc-row a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:2px solid var(--ink);border-radius:8px;background:#fffdf6;color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,background .15s,color .15s,box-shadow .15s}
+.soc-row a:hover{background:var(--red);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.soc-row svg{width:20px;height:20px;display:block;fill:currentColor}
 .hero-art{max-width:460px;width:100%;border:2px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);background:var(--ink);display:block;margin-top:24px}
 .why-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:center}
 .why-grid img{width:100%;height:auto;border-radius:6px;border:2px solid #f3eee244;display:block}

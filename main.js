@@ -35,13 +35,24 @@
     updateRoute();
   }
 
-  // Mobile menu toggle
+  // Mobile menu toggle (MENU / CLOSE ✕)
   var mb = document.getElementById('mb');
   var nl = document.getElementById('nl');
   if (mb && nl) {
-    mb.addEventListener('click', function () {
-      var open = nl.classList.toggle('open');
+    function setMenu(open) {
+      nl.classList.toggle('open', open);
+      mb.classList.toggle('is-open', open);
       mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mb.textContent = open ? 'CLOSE ✕' : 'MENU';
+    }
+    mb.addEventListener('click', function () {
+      setMenu(!nl.classList.contains('open'));
+    });
+    nl.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nl.classList.contains('open')) setMenu(false);
     });
   }
 
