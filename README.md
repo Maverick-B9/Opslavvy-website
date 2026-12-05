@@ -37,3 +37,4 @@ All asset and page links are relative, and `.nojekyll` is included so the site w
 1. Push the repository to GitHub (`main` branch).
 2. Go to **Settings → Pages**.
 3. Set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and save.
+   `updated`
